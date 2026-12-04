@@ -773,8 +773,10 @@ enum ProxyField {
   acceptRoutes(['accept-routes'], ProxyFieldKind.toggle),
   exitNode(['exit-node']),
   exitNodeAllowLanAccess(['exit-node-allow-lan-access'], ProxyFieldKind.toggle),
+  zerotierNetwork(['network']),
   identitySecret(['identity-secret'], ProxyFieldKind.secret),
   planet(['planet']),
+  physicalMtu(['physical-mtu'], ProxyFieldKind.number),
   primaryPort(['primary-port'], ProxyFieldKind.number),
   secondaryPort(['secondary-port'], ProxyFieldKind.number),
   lowBandwidth(['low-bandwidth'], ProxyFieldKind.toggle),
@@ -783,7 +785,7 @@ enum ProxyField {
   tcpFallbackRelay(['tcp-fallback-relay']),
   remoteTraceTarget(['remote-trace-target']),
   remoteTraceLevel(['remote-trace-level']),
-  ipStack(['ip-stack'], ProxyFieldKind.choice);
+  ipStack(['ip-stack'], ProxyFieldKind.map);
 
   final List<String> path;
   final ProxyFieldKind kind;

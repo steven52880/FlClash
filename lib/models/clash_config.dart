@@ -458,7 +458,7 @@ extension CustomProxyExt on CustomProxy {
       ProxyField.stateDir,
     ],
     'zerotier' => const [
-      ProxyField.network,
+      ProxyField.zerotierNetwork,
       ProxyField.identitySecret,
       ProxyField.stateDir,
     ],
@@ -658,8 +658,11 @@ extension CustomProxyExt on CustomProxy {
       ProxyField.acceptRoutes ||
       ProxyField.exitNode ||
       ProxyField.exitNodeAllowLanAccess => type == 'tailscale',
+      ProxyField.stateDir => type == 'tailscale' || type == 'zerotier',
+      ProxyField.zerotierNetwork ||
       ProxyField.identitySecret ||
       ProxyField.planet ||
+      ProxyField.physicalMtu ||
       ProxyField.primaryPort ||
       ProxyField.secondaryPort ||
       ProxyField.lowBandwidth ||
