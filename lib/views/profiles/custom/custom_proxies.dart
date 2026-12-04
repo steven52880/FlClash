@@ -97,6 +97,25 @@ extension on ProxyField {
     ProxyField.interfaceName => l.interfaceName,
     ProxyField.routingMark => l.routingMark,
     ProxyField.ipVersion => l.ipVersion,
+    ProxyField.hostname => 'Hostname',
+    ProxyField.authKey => 'Auth Key',
+    ProxyField.controlUrl => 'Control URL',
+    ProxyField.stateDir => 'State Directory',
+    ProxyField.ephemeral => l.ephemeral,
+    ProxyField.acceptRoutes => 'Accept Routes',
+    ProxyField.exitNode => 'Exit Node',
+    ProxyField.exitNodeAllowLanAccess => 'Exit Node Allow LAN Access',
+    ProxyField.identitySecret => 'Identity Secret',
+    ProxyField.planet => 'Planet',
+    ProxyField.primaryPort => 'Primary Port',
+    ProxyField.secondaryPort => 'Secondary Port',
+    ProxyField.lowBandwidth => 'Low Bandwidth',
+    ProxyField.encryptedHello => 'Encrypted Hello',
+    ProxyField.tcpFallbackMode => 'TCP Fallback Mode',
+    ProxyField.tcpFallbackRelay => 'TCP Fallback Relay',
+    ProxyField.remoteTraceTarget => 'Remote Trace Target',
+    ProxyField.remoteTraceLevel => 'Remote Trace Level',
+    ProxyField.ipStack => 'IP Stack',
   };
 
   bool get isCredential => switch (this) {
@@ -1490,6 +1509,7 @@ class _EditCustomProxyViewState extends ConsumerState<_EditCustomProxyView> {
           issue is DuplicateNameIssue,
     );
     final easyTier = proxy.type == 'easytier';
+    final tailscaleOrZerotier = proxy.type == 'tailscale' || proxy.type == 'zerotier';
     final fields = proxy.fields;
     return Scaffold(
       iconActions: [
@@ -1518,7 +1538,7 @@ class _EditCustomProxyViewState extends ConsumerState<_EditCustomProxyView> {
                       invalid: nameInvalid,
                     ),
                     _buildTypeItem(proxy.type),
-                    if (!easyTier) ...[
+                    if (!easyTier && !tailscaleOrZerotier) ...[
                       _buildTextItem(
                         title: appLocalizations.server,
                         key: 'server',

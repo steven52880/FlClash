@@ -451,6 +451,17 @@ extension CustomProxyExt on CustomProxy {
     'trusttunnel' ||
     'gost-relay' ||
     'openvpn' => const [ProxyField.username, ProxyField.password],
+    'tailscale' => const [
+      ProxyField.hostname,
+      ProxyField.authKey,
+      ProxyField.controlUrl,
+      ProxyField.stateDir,
+    ],
+    'zerotier' => const [
+      ProxyField.network,
+      ProxyField.identitySecret,
+      ProxyField.stateDir,
+    ],
     _ => const [],
   };
 
@@ -640,6 +651,24 @@ extension CustomProxyExt on CustomProxy {
         'zerotier',
         'easytier',
       }.contains(type),
+      ProxyField.hostname ||
+      ProxyField.authKey ||
+      ProxyField.controlUrl ||
+      ProxyField.ephemeral ||
+      ProxyField.acceptRoutes ||
+      ProxyField.exitNode ||
+      ProxyField.exitNodeAllowLanAccess => type == 'tailscale',
+      ProxyField.identitySecret ||
+      ProxyField.planet ||
+      ProxyField.primaryPort ||
+      ProxyField.secondaryPort ||
+      ProxyField.lowBandwidth ||
+      ProxyField.encryptedHello ||
+      ProxyField.tcpFallbackMode ||
+      ProxyField.tcpFallbackRelay ||
+      ProxyField.remoteTraceTarget ||
+      ProxyField.remoteTraceLevel ||
+      ProxyField.ipStack => type == 'zerotier',
       ProxyField.interfaceName ||
       ProxyField.routingMark ||
       ProxyField.ipVersion => !const {
@@ -787,6 +816,7 @@ extension CustomProxyExt on CustomProxy {
       'bbr_meta_v2',
     ],
     ProxyField.udpRelayMode => const ['native', 'quic'],
+    ProxyField.tcpFallbackMode => const ['auto', 'force', 'disable'],
     ProxyField.ipVersion => [
       for (final version in IpVersion.values) version.value,
     ],

@@ -764,7 +764,26 @@ enum ProxyField {
   mptcp(['mptcp'], ProxyFieldKind.toggle),
   interfaceName(['interface-name']),
   routingMark(['routing-mark'], ProxyFieldKind.number),
-  ipVersion(['ip-version'], ProxyFieldKind.choice);
+  ipVersion(['ip-version'], ProxyFieldKind.choice),
+  hostname(['hostname']),
+  authKey(['auth-key'], ProxyFieldKind.secret),
+  controlUrl(['control-url']),
+  stateDir(['state-dir']),
+  ephemeral(['ephemeral'], ProxyFieldKind.toggle),
+  acceptRoutes(['accept-routes'], ProxyFieldKind.toggle),
+  exitNode(['exit-node']),
+  exitNodeAllowLanAccess(['exit-node-allow-lan-access'], ProxyFieldKind.toggle),
+  identitySecret(['identity-secret'], ProxyFieldKind.secret),
+  planet(['planet']),
+  primaryPort(['primary-port'], ProxyFieldKind.number),
+  secondaryPort(['secondary-port'], ProxyFieldKind.number),
+  lowBandwidth(['low-bandwidth'], ProxyFieldKind.toggle),
+  encryptedHello(['encrypted-hello'], ProxyFieldKind.toggle),
+  tcpFallbackMode(['tcp-fallback-mode'], ProxyFieldKind.choice),
+  tcpFallbackRelay(['tcp-fallback-relay']),
+  remoteTraceTarget(['remote-trace-target']),
+  remoteTraceLevel(['remote-trace-level']),
+  ipStack(['ip-stack'], ProxyFieldKind.choice);
 
   final List<String> path;
   final ProxyFieldKind kind;
